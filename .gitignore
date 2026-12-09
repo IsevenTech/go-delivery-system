@@ -12,3 +12,11 @@
 coverage.out
 *.test
 .env
+
+# Arquivos temporarios e locais
+/app
+.DS_Store
+*.log
+coverage.out
+*.test
+.env
