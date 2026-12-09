@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101828">
+  <title>Go Delivery System</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div><p class="eyebrow">PAINEL DE OPERAÇÕES</p><h1>🚚 Go Delivery System</h1><p class="subtitle">Gestão simples de pedidos e entregas</p></div>
+    <span class="live"><i></i> Sistema local</span>
+  </header>
+  <main>
+    <section class="stats" aria-label="Resumo dos pedidos">
+      <article class="stat"><span>Total de pedidos</span><strong id="total">0</strong></article>
+      <article class="stat"><span>Pendentes</span><strong id="pending">0</strong></article>
+      <article class="stat"><span>Em andamento</span><strong id="in-progress">0</strong></article>
+      <article class="stat"><span>Entregues</span><strong id="delivered">0</strong></article>
+      <article class="stat"><span>Cancelados</span><strong id="cancelled">0</strong></article>
+      <article class="stat"><span>Pagamentos pendentes</span><strong id="unpaid">0</strong></article>
+    </section>
+    <section class="panel create-order">
+      <div class="section-heading"><div><p class="eyebrow">NOVO REGISTO</p><h2>Criar pedido</h2></div></div>
+      <form id="order-form">
+        <label>Nome do cliente<input id="customer" name="customer" type="text" placeholder="Ex.: Maria Silva" maxlength="100" required></label>
+        <label>Endereço de entrega<input id="address" name="address" type="text" placeholder="Rua, número, cidade" maxlength="200" required></label>
+        <label>Entregador<input id="delivery-person" name="delivery_person" type="text" placeholder="Nome do entregador" maxlength="100"></label>
+        <label>Valor (€)<input id="amount" name="amount" type="number" min="0" max="1000000" step="0.01" placeholder="0,00"></label>
+        <label>Forma de pagamento<select id="payment-method" name="payment_method"><option value="cash">Dinheiro</option><option value="card">Cartão</option><option value="online">Online</option></select></label>
+        <label>Pagamento<select id="payment-status" name="payment_status"><option value="pending">Pendente</option><option value="paid">Pago</option></select></label>
+        <button id="create-order-button" type="submit">Criar pedido</button>
+      </form>
+      <p id="message" class="message" role="status" aria-live="polite"></p>
+    </section>
+    <section class="orders-section">
+      <div class="section-heading"><div><p class="eyebrow">ACOMPANHAMENTO</p><h2>Pedidos</h2></div><div class="toolbar"><input id="search" type="search" placeholder="Pesquisar cliente ou endereço" aria-label="Pesquisar pedidos"><button id="refresh-button" class="secondary" type="button">Atualizar</button></div></div>
+      <div id="orders" class="orders-grid"><p class="empty">A carregar pedidos...</p></div>
+    </section>
+  </main>
+  <footer>Go Delivery System · MVP</footer>
+  <script src="/app.js" defer></script>
+</body>
+</html>
