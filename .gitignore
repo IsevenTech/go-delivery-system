@@ -4,3 +4,11 @@
 *.log
 .DS_Store
 .Dockerignore
+
+# Arquivos temporarios e locais
+/app
+.DS_Store
+*.log
+coverage.out
+*.test
+.env
